@@ -2,7 +2,7 @@
 
 IMAGE=ghcr.io/ruitaodong/xpra-docker
 
-docker run --rm -ti\
+docker run --rm -d\
   --name xpra-server\
   --user $(id -u)\
   --hostname=$(hostname)\
