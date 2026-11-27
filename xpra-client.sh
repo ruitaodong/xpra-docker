@@ -1,23 +1,15 @@
-#!/bin/sh
+#!/bin/bash
+# Run on the Mac. Starts the Xpra client container, drawing through XQuartz.
+# Needs XQuartz running with Settings > Security >
+#   "Allow connections from network clients" turned on (restart XQuartz after changing it).
 
-unset DBUS_SESSION_BUS_ADDRESS
-unset XDG_CURRENT_DESKTOP
-unset XDG_SEAT
-export SSH_AUTH_SOCK=/var/host-services/ssh-auth.sock
+IMAGE=ghcr.io/ruitaodong/xpra-docker-client
 
-exec xpra \
-  --tray=no \
-  --opengl=no \
-  --dbus-launch=no\
-  --dbus-control=no\
-  --dbus-proxy=no\
-  --mdns=no \
-  --notifications=no \
-  --webcam=no \
-  --printing=no \
-  --pulseaudio=no \
-  --bell=no \
-  --speaker=disabled \
-  --microphone=disabled \
-  --ssh="ssh -A -o StrictHostKeyChecking=accept-new"\
-  "$@"
+exec docker run --rm -d --ssh\
+  -v /tmp/.X11-unix/X0:/tmp/.X11-unix/X0\
+  -v ${HOME}/.xpra:/etc/xpra:ro\
+  -e SSH_AUTH_SOCK=/var/host-services/ssh-auth.sock\
+  -u 0:0\
+  -e DISPLAY=:0\
+  --name=$(hostname)\
+  "$IMAGE" sleep infinity
