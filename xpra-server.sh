@@ -10,11 +10,9 @@ docker run --rm -d\
   --group-add video\
   -v /tmp/.X11-unix:/tmp/.X11-unix\
   -v /etc/passwd:/etc/passwd:ro\
-  -v ${HOME}/.xpra:/run/user/$(id -u)/xpra\
-  -v ${HOME}/.xpra:${HOME}\
-  -v ${HOME}/.xpra/xpra:${HOME}/xpra\
-  -v ${HOME}/.xpra/xpra:/run/xpra\
-  -e XDG_RUNTIME_DIR=${HOME}/xpra\
+  -v ${HOME}/.xpra:${HOME}/.xpra\
+  -e XDG_RUNTIME_DIR=${HOME}/.xpra\
+  -e XPRA_PRIVATE_XAUTH=True\
   ${IMAGE} xpra start :100\
   --daemon=no\
   --mdns=no\
@@ -37,4 +35,3 @@ docker run --rm -d\
   --sharing=no\
   --av-sync=no\
   "$@"
-
