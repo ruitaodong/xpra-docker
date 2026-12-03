@@ -2,7 +2,8 @@
 
 IMAGE=ghcr.io/ruitaodong/xpra-docker
 
-docker run --rm -d\
+docker run -d\
+  --restart=unless-stopped\
   --name xpra-server\
   --user $(id -u)\
   --hostname=$(hostname)\
