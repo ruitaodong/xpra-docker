@@ -4,6 +4,7 @@
 #   "Allow connections from network clients" turned on (restart XQuartz after changing it).
 
 IMAGE=ghcr.io/ruitaodong/xpra-docker-client
+export CONTAINER_DEFAULT_PLATFORM=linux/arm64
 
 exec docker run --rm -d --ssh\
   -v /tmp/.X11-unix/X0:/tmp/.X11-unix/X0\
