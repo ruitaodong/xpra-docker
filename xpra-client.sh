@@ -1,9 +1,14 @@
 #!/bin/sh
 
 IMAGE=ghcr.io/ruitaodong/xpra-docker-client
-export CONTAINER_DEFAULT_PLATFORM=linux/arm64
 
-exec container run --rm -d\
+docker_run="docker run --hostname=$(hostname)"
+if command -v container; then
+    export CONTAINER_DEFAULT_PLATFORM=linux/arm64
+    docker_run="container run";
+fi
+
+exec ${docker_run} --rm -d\
   -v /tmp/.X11-unix/X0:/tmp/.X11-unix/X0\
   -v ${SSH_AUTH_SOCK}:/var/host-services/ssh-auth.sock\
   -v ${HOME}/.xpra:/etc/xpra:ro\
