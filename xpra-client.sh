@@ -8,11 +8,12 @@ if command -v container; then
     docker_run="container run";
 fi
 
-exec ${docker_run} --rm -d\
+exec ${docker_run} --rm --no-dns -d\
+  -v /var/run:/var/run/systemd/resolve:ro\
   -v /tmp/.X11-unix/X0:/tmp/.X11-unix/X0\
   -v ${SSH_AUTH_SOCK}:/var/host-services/ssh-auth.sock\
   -v ${HOME}/.xpra:/etc/xpra:ro\
   -e SSH_AUTH_SOCK=/var/host-services/ssh-auth.sock\
   -e DISPLAY=:0\
   --name=$(hostname)\
-  "$IMAGE" sleep infinity
+  "$IMAGE" sh -c "ln -sf /var/run/systemd/resolve/resolv.conf /etc; sleep infinity"
